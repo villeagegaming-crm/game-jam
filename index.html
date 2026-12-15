@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of Play Game Jam tracker</title>
+<meta name="claude:search" content="A step-by-step progress tracker for students at a MakeCode Arcade game jam. Students check off each step of the starter guide, pick a starter game, track backups and prepare their turn-in and presentation, with progress saved in their own browser. Bright arcade colours with pixel-art sprites, like a game level checklist.">
+<meta name="description" content="Check off each step of the State of Play Game Jam guide while you build your game in MakeCode Arcade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top">State of Play <span>Game Jam</span></a>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#schedule">Schedule</a>
+      <a href="#step-1">1 Open</a>
+      <a href="#step-2">2 Blocks</a>
+      <a href="#step-3">3 Snack Dash</a>
+      <a href="#step-4">4 Starter</a>
+      <a href="#step-5">5 Make it yours</a>
+      <a href="#step-6">6 Turn in</a>
+      <a href="#stuck">Stuck?</a>
+      <a href="#python">Python</a>
+    </nav>
+    <a class="btn btn-go" href="https://arcade.makecode.com/" target="_blank" rel="noopener">Open MakeCode</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker">MakeCode Arcade starter guide</p>
+      <h1>Build your game, one step at a time</h1>
+      <p class="lede">You don't need any coding experience. Follow the steps in order and check off each box as you finish it. Your progress is saved in this browser.</p>
+      <label class="team">
+        <span>Team name</span>
+        <input id="team" type="text" autocomplete="off" placeholder="Type your team name">
+      </label>
+    </div>
+    <div class="hud" aria-live="polite">
+      <div class="sprites" id="sprites" aria-hidden="true"></div>
+      <div class="hud-row">
+        <span class="hud-label">Progress</span>
+        <span class="hud-num" id="pct">0%</span>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" id="meter"><i id="meterFill"></i></div>
+      <ol class="pips" id="pips"></ol>
+      <a class="btn btn-next" id="next" href="#step-1">Next up: Step 1</a>
+      <p class="clock" id="clock"></p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="band band-ink">
+  <div class="wrap">
+    <h2>Your day at a glance</h2>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<div class="wrap steps" id="steps"></div>
+
+<section id="stuck" class="band band-ink">
+  <div class="wrap">
+    <h2>Stuck? Quick fixes</h2>
+    <div class="fixes" id="fixes"></div>
+    <p class="help">Still stuck? Raise your hand. Mentors are here to help, and asking is part of the jam.</p>
+  </div>
+</section>
+
+<section id="python" class="wrap bonus">
+  <h2>Bonus: Try Python</h2>
+  <p>Already know some code? Click <b>Python</b> at the top of the editor to see your blocks as typed code. Click <b>Blocks</b> to switch back.</p>
+  <ul class="tips">
+    <li>Python uses spaces to group code, so keep your indents lined up.</li>
+    <li>If your code has an error, MakeCode won't switch back to blocks until you fix it.</li>
+    <li>Draw your characters in Blocks first. They turn into long <code>img(""" ... """)</code> text in Python.</li>
+  </ul>
+  <div id="code"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Progress is saved in this browser only. Switching computers or clearing the browser starts you over.</p>
+    <div class="reset">
+      <button class="btn btn-ghost" id="reset" type="button">Reset my progress</button>
+      <span class="confirm" id="confirm" hidden>
+        Erase all checks and notes?
+        <button class="btn btn-danger" id="yes" type="button">Yes, reset</button>
+        <button class="btn btn-ghost" id="no" type="button">Cancel</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
