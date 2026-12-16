@@ -3,6 +3,7 @@
    State of Play Game Jam tracker
    Everything a student sees is driven by the data below.
    To change the day's times, edit SCHEDULE (24-hour "HH:MM", local time).
+   The judging rubric lives in rubric.js.
    ====================================================================== */
 
 const MAKECODE = 'https://arcade.makecode.com/';
@@ -17,18 +18,28 @@ const SCHEDULE = [
   ['17:00', 'Awards']
 ];
 
+/* Free tutorials students may use (also sent out before the jam) */
+const TUTORIALS = [
+  ['MakeCode Arcade lessons', 'https://arcade.makecode.com/lessons', 'Step-by-step game projects from Microsoft'],
+  ['MakeCode Arcade courses', 'https://arcade.makecode.com/courses', 'Free Microsoft courses, from first game to tile maps'],
+  ['Barrel Dodger tutorial', 'https://arcade.makecode.com/tutorials/barrel-dodger', 'A guided jump-and-dodge game, good for the Hard and Hardest starters']
+];
+
 /* MakeCode Arcade block menu colours */
 const CAT = {
   Sprites: '#4b7bec', Controller: '#d54322', Game: '#8854d0', Scene: '#4b6584',
-  Info: '#cf6a87', Math: '#a55eea', Music: '#e63022', Logic: '#45aaf2'
+  Info: '#cf6a87', Math: '#a55eea', Music: '#e63022', Logic: '#45aaf2',
+  Variables: '#ee5253', Animation: '#03aa74'
 };
 
 /* ---------------------------------------------------------------- steps */
 const STEPS = [
   {
-    n: 1, title: 'Open MakeCode', time: '5 minutes', c: CAT.Controller,
+    n: 1, title: 'Open MakeCode and sign in', time: '5 minutes', c: CAT.Controller,
     groups: [{ items: [
+      ['s1-rules', 'Read the [jam rules](#rules) at the top of this page, including the AI policy.'],
       ['s1-go', `Go to [arcade.makecode.com](${MAKECODE}).`],
+      ['s1-signin', 'Click `Sign in` (top right) and sign in with your <b>Google or Microsoft</b> account. Your projects then save to your account, not just this computer.'],
       ['s1-new', 'Click `New Project`.'],
       ['s1-name', 'Name it after your team, then click `Create`.']
     ]}],
@@ -60,7 +71,9 @@ const STEPS = [
       ['s2-drag', 'Drag a block from the menu into the workspace.'],
       ['s2-snap', 'Snap it under another block until it clicks into place.'],
       ['s2-num', 'Change numbers by clicking the white ovals and typing.'],
-      ['s2-del', 'Delete a block by dragging it back to the menu.']
+      ['s2-del', 'Delete a block by dragging it back to the menu on the left, or click it and press <b>Backspace</b> or <b>Delete</b>.'],
+      ['s2-ctrl', 'Move just one block: hold <b>Ctrl</b> (<b>Cmd</b> on a Mac) while you drag it. Without Ctrl, every block snapped under it moves too.'],
+      ['s2-rename', 'Name your sprites: click the dropdown on a sprite variable like `mySprite`, choose `Rename variable...` and give it a clear name like `hero`, `snack` or `enemy`.']
     ]}],
     after: () => `
       <div class="cols">
@@ -75,18 +88,19 @@ const STEPS = [
           <h3>Where to find blocks</h3>
           <table><thead><tr><th>Menu</th><th>Use it to...</th></tr></thead><tbody>
             ${[
-              ['Sprites', 'Make characters and objects, and check when they touch'],
+              ['Sprites', 'Make characters, projectiles and objects, set their position and speed, and check when they touch'],
               ['Controller', 'Move with the arrow keys and use the A and B buttons'],
-              ['Game', 'Repeat things on a timer and show messages'],
-              ['Scene', 'Change the background'],
+              ['Game', 'Repeat things on a timer, show messages and end the game'],
+              ['Scene', 'Change the background, draw tile maps and move the camera'],
               ['Info', 'Keep score, lives and a timer'],
-              ['Math', 'Pick random numbers'],
-              ['Music', 'Play sounds']
+              ['Math', 'Pick random numbers and do math'],
+              ['Music', 'Play sounds'],
+              ['Animation', 'Make sprites animate, like walking or running']
             ].map(([m, u]) => `<tr><td>${fmt('{' + m + '}')}</td><td>${u}</td></tr>`).join('')}
           </tbody></table>
         </div>
       </div>
-      <p class="tip"><b>Tip:</b> To draw a character, click the gray box inside any sprite block. Draw your own, or pick one from the Gallery tab.</p>`
+      <p class="tip"><b>Tip:</b> To draw a character, click the gray box inside any sprite block. Draw your own, or pick one from the Gallery tab. Can't find a block? Type its name in the <b>Search</b> box above the block menu.</p>`
   },
   {
     n: 3, title: 'Build your first game, Snack Dash', time: '15 minutes', c: CAT.Info,
@@ -113,20 +127,27 @@ const STEPS = [
       ['s3-test', '<b>Test it!</b> Play on the game screen. When the timer hits zero, the game ends and shows your score.']
     ]}]
   },
-  { n: 4, title: 'Pick your starter game', time: '20 minutes', c: CAT.Game, picker: true },
+  { n: 4, title: 'Pick your starter game', time: '20 to 40 minutes', c: CAT.Game, picker: true },
   {
     n: 5, title: 'Make it yours', time: 'rest of the time', c: CAT.Music, ideas: true,
-    intro: 'Now turn your starter game into <b>your</b> game. Make sure it fits the jam theme announced at kickoff. Pick 2 or 3 ideas, and test your game after each one.',
+    intro: 'Now turn your starter game into <b>your</b> game. Make sure it fits the jam theme announced at kickoff. Test your game after every change.',
+    must: [
+      ['s5-art', '<b>New art (required):</b> Draw your own art for at least 1 thing, like your main character or your scene (background or tile map), to match the theme.'],
+      ['s5-sound', '<b>Sound effects (required):</b> Add {Music} → `play sound` when you score, jump, fire or get hit.']
+    ],
     groups: [{ items: [
-      ['s5-art', '<b>New art:</b> Redraw your player, enemies and background to match the theme.'],
-      ['s5-sound', '<b>Sound effects:</b> Add {Music} → `play sound` when you score or get hit.'],
       ['s5-title', '<b>Title screen:</b> Put {Game} → `splash` at the top of `on start` with your game\'s name.'],
       ['s5-lives', '<b>Lives:</b> Use {Info} → `set life to 3`. The game ends when lives hit 0.'],
       ['s5-chase', '<b>An enemy that chases you:</b> Use {Sprites} → `set enemy follow mySprite`.'],
       ['s5-win', '<b>A way to win:</b> In {Game} → `on game update`, check if score > 20, then use `game over` and pick WIN.'],
-      ['s5-levels', '<b>Levels:</b> Use {Scene} → `set tilemap` to draw walls and floors.']
+      ['s5-levels', '<b>Levels:</b> Use {Scene} → `set tilemap` to draw walls and floors.'],
+      ['s5-anim', '<b>Animation:</b> Use {Animation} → `animate mySprite frames` to make your character walk, fly or spin.'],
+      ['s5-more-art', '<b>More art:</b> Redraw the rest of your sprites and background so everything matches the theme.'],
+      ['s5-power', '<b>Power-ups:</b> Add a Food sprite that gives a life back, makes you faster or gives bonus points.'],
+      ['s5-own', '<b>Your own idea:</b> Anything not on this list. Check this when you\'ve added it.']
     ]}],
-    footer: '<p class="remind">Remember: A small game that works beats a big game that\'s broken.</p>'
+    footer: `<p class="tip"><b>You don't have to keep the starter game.</b> You can start from scratch or completely redesign it for your final game. Thinking outside the box and showing your creativity will be rewarded by the judges.</p>
+      <p class="remind">Remember: A small game that works beats a big game that's broken.</p>`
   },
   { n: 6, title: 'Save and turn it in', time: 'by 3:45 PM', c: CAT.Scene, turnin: true }
 ];
@@ -146,17 +167,18 @@ const GAMES = [
       ]},
       { h: 'Make rocks fall:', items: [
         ['g1-update', '{Game} → drag out `on game update every 500 ms`.'],
-        ['g1-proj', 'Inside it, add {Sprites} → `set projectile to projectile from side`. Set vx to 0 and vy to 50, and draw a rock.'],
-        ['g1-kind', 'Add {Sprites} → `set projectile kind to Enemy`.'],
-        ['g1-x', 'Add `set projectile x to pick random 0 to 160`.'],
-        ['g1-score', 'Add {Info} → `change score by 1`.']
+        ['g1-proj', 'Inside it, add {Sprites} → `set projectile to projectile from side`. You\'ll find it in the <b>Projectiles</b> section of the Sprites menu. Set vx to 0 and vy to 50, and draw a rock.'],
+        ['g1-kind', 'Under it, add {Sprites} → `set mySprite kind to`. Change mySprite to projectile, and the kind to Enemy.'],
+        ['g1-x', 'Under it, add {Sprites} → `set mySprite x to 0`. Change mySprite to projectile. Then drop {Math} → `pick random 0 to 160` into the 0. This drops each rock at a random spot.'],
+        ['g1-score', 'Under it, add {Info} → `change score by 1`. All four blocks stay inside `on game update`.']
       ]},
       { h: 'When a rock hits you:', items: [
         ['g1-overlap', '{Sprites} → drag out `on sprite of kind Player overlaps otherSprite of kind Enemy`.'],
-        ['g1-hit', 'Inside it, add `destroy otherSprite`, {Info} → `change life by -1` and {Scene} → `camera shake`.']
+        ['g1-hit', 'Inside it, add {Sprites} → `destroy otherSprite`, {Info} → `change life by -1` and {Scene} → `camera shake`.']
       ]}
     ],
     shot: 'images/dodge-the-rocks.jpg',
+    test: 'Test it! Rocks should fall at random spots, your score should go up, and the game ends when you lose all 3 lives.',
     remix: 'Make rocks fall faster, or add snacks that give you a life back.'
   },
   {
@@ -165,60 +187,119 @@ const GAMES = [
     intro: 'Fly your ship and press A to blast enemies. Each enemy you hit is worth 1 point.',
     groups: [
       { h: 'Inside `on start`:', items: [
-        ['g2-player', '{Sprites} → `set mySprite to sprite of kind Player`. Pick or draw a ship.'],
-        ['g2-pos', '{Sprites} → `set mySprite position to x 20 y 60`. This puts you on the left.'],
-        ['g2-move', '{Controller} → `move mySprite with buttons`'],
-        ['g2-stay', '{Sprites} → `set mySprite stay in screen`. Turn it ON.'],
+        ['g2-player', '{Sprites} → `set mySprite to sprite of kind Player`. Pick or draw a ship. Rename mySprite to `ship`.'],
+        ['g2-pos', '{Sprites} → `set ship position to x 20 y 60`. This puts you on the left.'],
+        ['g2-move', '{Controller} → `move ship with buttons`'],
+        ['g2-stay', '{Sprites} → `set ship stay in screen`. Turn it ON.'],
         ['g2-life', '{Info} → `set life to 3`']
       ]},
       { h: 'Fire lasers:', items: [
         ['g2-a', '{Controller} → drag out `on A button pressed`.'],
-        ['g2-laser', 'Inside it, add {Sprites} → `set projectile to projectile from mySprite`. Set vx to 150 and vy to 0, and draw a laser.']
+        ['g2-laser', 'Inside it, add {Sprites} → `set projectile to projectile from mySprite` (in the <b>Projectiles</b> section). Change mySprite to ship. Set vx to 150 and vy to 0, and draw a laser.']
       ]},
       { h: 'Send in enemies:', items: [
         ['g2-update', '{Game} → drag out `on game update every 1000 ms`.'],
-        ['g2-proj', 'Inside it, add `projectile from side`. Set vx to -60 and vy to 0, and draw an enemy.'],
-        ['g2-kind', 'Set its kind to Enemy.'],
-        ['g2-y', 'Set its y to `pick random 10 to 110`.']
+        ['g2-proj', 'Inside it, add {Sprites} → `set projectile to projectile from side`. It\'s in the <b>Projectiles</b> section of the Sprites menu, under the one you used for lasers. Click the projectile dropdown, choose `New variable` and name it `enemy`. Set vx to -60 and vy to 0, and draw an enemy.'],
+        ['g2-kind', 'Under it, add {Sprites} → `set mySprite kind to`. Change mySprite to enemy, and the kind to Enemy.'],
+        ['g2-y', 'Under it, add {Sprites} → `set mySprite x to`. Change mySprite to enemy and x to y. Then drop {Math} → `pick random 10 to 110` into the number.']
       ]},
-      { h: 'When things collide:', items: [
-        ['g2-hit', 'Drag out `on sprite of kind Projectile overlaps otherSprite of kind Enemy`. Inside it, add `destroy sprite`, `destroy otherSprite with fire effect` and `change score by 1`.'],
-        ['g2-ouch', 'Drag out `on sprite of kind Player overlaps otherSprite of kind Enemy`. Inside it, add `destroy otherSprite` and `change life by -1`.']
+      { h: 'When a laser hits an enemy:', items: [
+        ['g2-hit', '{Sprites} → drag out `on sprite of kind Player overlaps otherSprite of kind Player`. Change the first kind to Projectile and the second to Enemy. You can rename sprite to `laser` and otherSprite to `enemy_sprite`.'],
+        ['g2-d1', 'Inside it, add {Sprites} → `destroy mySprite`, and change it to `destroy laser` (or sprite). This removes the laser.'],
+        ['g2-d2', 'Add another {Sprites} → `destroy` block and change it to enemy_sprite (or otherSprite). Click its + to add an effect, pick fire, and set it to 200 ms.'],
+        ['g2-score', 'Add {Info} → `change score by 1`. This is how you score points.']
+      ]},
+      { h: 'When an enemy hits your ship:', items: [
+        ['g2-ouch', '{Sprites} → drag out another `on sprite of kind Player overlaps otherSprite of kind Enemy`.'],
+        ['g2-ouch2', 'Inside it, add {Sprites} → `destroy otherSprite` and {Info} → `change life by -1`. When your lives hit 0, the game ends by itself, so you don\'t need a block to destroy the ship.']
       ]}
     ],
     shot: 'images/space-shooter.jpg',
+    test: 'Test it! Press A (Space) to fire. Hitting an enemy should explode it and add 1 point. Getting hit should take a life.',
     remix: 'Add a boss at 20 points, or play a "pew pew" sound each time you fire.'
   },
   {
-    id: 'runner', name: 'Endless Runner', level: 'Harder', lc: '#c62828',
-    what: 'Jump over boxes for as long as you can',
-    intro: 'Boxes slide toward you. Press A to jump over them. One hit and it\'s game over.',
+    id: 'runner', name: 'Endless Runner', level: 'Hard', lc: '#c62828',
+    what: 'Jump over boxes that come at you faster and faster',
+    intro: 'Boxes slide toward you at different speeds, and they speed up over time. Press A to jump over them. One hit and it\'s game over.',
     groups: [
-      { h: 'Inside `on start`:', items: [
-        ['g3-player', '{Sprites} → `set mySprite to sprite of kind Player`. Pick a character.'],
-        ['g3-pos', '{Sprites} → `set mySprite position to x 30 y 100`'],
-        ['g3-ay', '{Sprites} → `set mySprite ay (acceleration y) to 300`. This adds gravity.'],
-        ['g3-stay', '{Sprites} → `set mySprite stay in screen`. Turn it ON. The bottom of the screen is now the floor.'],
-        ['g3-life', '{Info} → `set life to 1`']
+      { h: 'Set the scene, inside `on start`:', items: [
+        ['g3-bg', '{Scene} → `set background image to`. Click the gray box and draw a sky, city or forest for your runner. Leave the bottom row of the picture as your ground.'],
+        ['g3-player', '{Sprites} → `set mySprite to sprite of kind Player`. Pick a character and rename it `runner`.'],
+        ['g3-pos', '{Sprites} → `set runner position to x 30 y 100`'],
+        ['g3-ay', '{Sprites} → `set mySprite x to`. Change it to runner and x to <b>ay (acceleration y)</b>, then type 300. This adds gravity.'],
+        ['g3-stay', '{Sprites} → `set runner stay in screen`. Turn it ON. The bottom of the screen is now the floor.'],
+        ['g3-life', '{Info} → `set life to 1`'],
+        ['g3-speed', '{Variables} → `Make a Variable...` and name it `speed`. Add `set speed to -70` inside `on start`.']
+      ]},
+      { h: 'Animate your runner:', items: [
+        ['g3-anim', 'Inside `on start`, add {Animation} → `animate mySprite frames interval 500 ms loop OFF`. Change mySprite to runner.'],
+        ['g3-frames', 'Click the frames box and draw 2 to 4 frames of your runner, moving their legs a little in each one. Set interval to 150 and turn loop ON.']
       ]},
       { h: 'Jump:', items: [
         ['g3-a', '{Controller} → drag out `on A button pressed`.'],
         ['g3-if', 'Inside it, add {Logic} → `if then`.'],
-        ['g3-cmp', 'For the if check, use {Logic} → a compare block (≥). Put `mySprite bottom` on the left and 119 on the right.'],
-        ['g3-vy', 'Inside the if, add `set mySprite vy (velocity y) to -150`. The if check stops you from jumping in midair.']
+        ['g3-cmp', 'For the if check, use {Logic} → a compare block (≥). Put {Sprites} → `runner bottom` on the left and 119 on the right.'],
+        ['g3-vy', 'Inside the if, add `set runner vy (velocity y) to -150`. The if check stops you from jumping in midair.'],
+        ['g3-jsound', 'Inside the if, add {Music} → `play sound` and pick a jump sound.']
       ]},
-      { h: 'Send in boxes:', items: [
+      { h: 'Send in boxes at different speeds:', items: [
         ['g3-update', '{Game} → drag out `on game update every 1500 ms`.'],
-        ['g3-proj', 'Inside it, add `projectile from side`. Set vx to -70 and vy to 0, and draw a box.'],
-        ['g3-kind', 'Set its kind to Enemy and its bottom to 120.'],
-        ['g3-score', 'Add `change score by 1`.']
+        ['g3-proj', 'Inside it, add {Sprites} → `set projectile to projectile from side` (in the <b>Projectiles</b> section). Rename projectile to `box`, set vy to 0, and draw a box.'],
+        ['g3-rand', 'Drop {Math} → `pick random 0 to 10` into vx. Put `speed` in the right slot and {Math} → `speed - 40` in the left slot. Now every box moves at a slightly different speed.'],
+        ['g3-kind', 'Set its kind to Enemy and its bottom to 120 with `set box kind to` and `set box bottom to`.'],
+        ['g3-score', 'Add {Info} → `change score by 1`.']
+      ]},
+      { h: 'Make it harder over time:', items: [
+        ['g3-faster', '{Game} → drag out another `on game update every 5000 ms`. Inside it, add {Variables} → `change speed by -10`. Every 5 seconds the boxes get faster.'],
+        ['g3-shake', 'In the same block, add {Scene} → `camera shake by 2 for 200 ms` so players feel the speed-up.']
       ]},
       { h: 'When a box hits you:', items: [
-        ['g3-hit', 'Drag out `on sprite of kind Player overlaps otherSprite of kind Enemy`. Inside it, add `change life by -1`.']
+        ['g3-hit', '{Sprites} → drag out `on sprite of kind Player overlaps otherSprite of kind Enemy`. Inside it, add {Info} → `change life by -1`.']
       ]}
     ],
     shot: 'images/endless-runner.jpg',
-    remix: 'Add a background picture, speed up the boxes over time, or add coins to collect.'
+    shotNote: 'This picture shows the basic runner. Your version also has the background, animation, speed variable and sound blocks.',
+    test: 'Test it! Your runner should animate, boxes should come at different speeds and get faster, and one hit ends the game.',
+    remix: 'Add coins to collect, a double jump, or a second kind of obstacle that flies.'
+  },
+  {
+    id: 'platform', name: 'Platformer Adventure', level: 'Hardest', lc: '#6a1b9a',
+    what: 'Run and jump through a level you draw, past enemies and hazards, to reach the goal',
+    intro: 'You draw a level bigger than the screen with a tile map. The camera follows your hero as they run, jump over hazards and dodge enemies to reach the goal before time runs out.',
+    groups: [
+      { h: 'Draw your level, inside `on start`:', items: [
+        ['g4-tilemap', '{Scene} → `set tilemap to`. Click the gray box to open the tile map editor.'],
+        ['g4-size', 'In the editor, make the map wider than the screen, for example width 40 and height 8. The hero will move outside the first screen.'],
+        ['g4-floor', 'Pick a ground tile and draw floors and platforms. Then choose the <b>Wall</b> tool and paint over them, so the hero can stand on them.'],
+        ['g4-tiles', 'Place 4 special tiles: a <b>start</b> tile, a <b>goal</b> tile (like a flag or door), a <b>hazard</b> tile (like lava or spikes) and a few <b>enemy</b> spawn tiles. Make each look different. Click Done.'],
+        ['g4-bg', '{Scene} → `set background color` or `set background image to` for the sky behind your level.']
+      ]},
+      { h: 'Add your hero:', items: [
+        ['g4-player', '{Sprites} → `set mySprite to sprite of kind Player`. Draw your hero and rename it `hero`.'],
+        ['g4-place', '{Scene} → `place mySprite on top of random tile`. Change it to hero and pick your start tile.'],
+        ['g4-move', '{Controller} → `move hero with buttons`. Click + and set vy to 0, so arrows only move left and right.'],
+        ['g4-ay', '{Sprites} → `set hero ay (acceleration y) to 400`. This adds gravity.'],
+        ['g4-cam', '{Scene} → `camera follow sprite hero`. The screen now scrolls with your hero.'],
+        ['g4-life', '{Info} → `set life to 3` and {Info} → `start countdown 60 (s)`.']
+      ]},
+      { h: 'Jump:', items: [
+        ['g4-a', '{Controller} → drag out `on A button pressed`.'],
+        ['g4-if', 'Inside it, add {Logic} → `if then`. For the check, use {Scene} → `is mySprite hitting wall left`. Change it to hero and bottom. Now you can only jump when standing on something.'],
+        ['g4-vy', 'Inside the if, add {Sprites} → `set hero vy (velocity y) to -200`, and a {Music} jump sound.']
+      ]},
+      { h: 'Add enemies:', items: [
+        ['g4-enemy', 'In `on start`, add {Sprites} → `set mySprite to sprite of kind`. Make a new variable called `enemy`, change the kind to Enemy, and draw it.'],
+        ['g4-eplace', '{Scene} → `place enemy on top of random tile` and pick your enemy spawn tile. Then {Sprites} → `set enemy vx to -30` and `set enemy ay to 400` so it walks and falls.'],
+        ['g4-ehit', '{Sprites} → drag out `on sprite of kind Player overlaps otherSprite of kind Enemy`. Inside it, add {Info} → `change life by -1` and {Sprites} → `destroy otherSprite`.']
+      ]},
+      { h: 'Hazards and the goal:', items: [
+        ['g4-hazard', '{Scene} → drag out `on sprite of kind Player overlaps tile at location`. Pick your hazard tile. Inside it, add {Info} → `change life by -1`, {Scene} → `place hero on top of random tile` (start tile) and {Scene} → `camera shake`.'],
+        ['g4-goal', 'Drag out another `on sprite of kind Player overlaps tile at location` and pick your goal tile. Inside it, add {Game} → `game over` and set it to WIN.']
+      ]}
+    ],
+    test: 'Test it! The camera should follow your hero across the whole level, enemies and hazards should take a life, and touching the goal should win the game before the countdown ends.',
+    remix: 'Add coins on the way, a second level with another `set tilemap`, or enemies that use `follow` to chase you.'
   }
 ];
 
@@ -232,7 +313,8 @@ const TURNIN = {
     ['s6-p1', 'Say your team name and your game\'s title.'],
     ['s6-p2', 'Explain your idea and how it fits the theme.'],
     ['s6-p3', 'Play your game for the judges, using your link.'],
-    ['s6-p4', 'Share one thing you learned or one problem you solved.']
+    ['s6-p4', 'Share one thing you learned or one problem you solved.'],
+    ['s6-p5', 'Be ready to explain how your blocks work. Judges will ask.']
   ]
 };
 
@@ -241,7 +323,10 @@ const FIXES = [
   ['My character won\'t move', 'Check that `move mySprite with buttons` is inside `on start`.'],
   ['Nothing happens when things touch', 'Check the kinds in the overlap block, like Player and Food.'],
   ['The game screen froze', 'Click the restart button under the game screen.'],
-  ['My project is gone', 'Click Home, then look under My Projects on the same computer.']
+  ['My project is gone', 'Make sure you\'re signed in, then click Home and look under My Projects.'],
+  ['I can\'t find a block', 'Type its name in the Search box above the block menu.'],
+  ['My hero falls through the floor', 'In the tile map editor, use the Wall tool to paint over your floor tiles.'],
+  ['I moved too many blocks', 'Press Ctrl+Z to undo. Hold Ctrl while dragging to move just one block.']
 ];
 
 const PY = [
@@ -397,6 +482,7 @@ def on_crash(sprite, other_sprite):
 sprites.on_overlap(SpriteKind.player, SpriteKind.enemy, on_crash)`]
 ];
 
+
 /* ---------------------------------------------------------------- state */
 const blank = () => ({ team: '', checks: {}, game: '', theme: '', sub: {}, backups: [] });
 let S = blank();
@@ -431,6 +517,14 @@ const imgs = PY.flatMap(p => [...p[1].matchAll(/img\("""([\s\S]*?)"""\)/g)].map(
 /* hero lineup: snack player, snack, rock-dodger, rock, ship, laser-enemy, runner, box */
 $('#sprites').innerHTML = imgs.filter((_, i) => i !== 5).map(pix).join('');
 
+/* ---------------------------------------------------------------- rules + rubric */
+function rubricList() {
+  return `<ol class="rubric">${RUBRIC.map(r => `<li><b>${esc(r.name)}${r.x > 1 ? ` <span class="x2">counts ${r.x}x</span>` : ''}</b><span>${esc(r.ask)}</span></li>`).join('')}</ol>
+    <p class="note">Each is scored 1 to 5, for ${RUBRIC_MAX} points in all. Building on the foundation counts the most.</p>`;
+}
+$('#tutorials').innerHTML = TUTORIALS.map(([n, u, d]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a> <span>${esc(d)}</span></li>`).join('');
+$('#rubricRules').innerHTML = rubricList();
+
 /* ---------------------------------------------------------------- render steps */
 function stepHead(s) {
   return `<div class="step-head"><div class="num" style="--c:${s.c}">${s.n}</div>
@@ -440,8 +534,9 @@ function stepHead(s) {
 function gameBlock(g) {
   return `<div class="game"><div><h3>${esc(g.name)} (${g.level})</h3><p class="intro"><b>The game:</b> ${esc(g.intro)}</p></div>
     ${groups(g.groups)}
-    ${shot(g.shot, g.name + ' blocks')}
-    <p class="tip"><b>Remix it:</b> ${esc(g.remix)}</p></div>`;
+    ${g.shot ? shot(g.shot, g.name + ' blocks', g.shotNote) : ''}
+    <ul class="list">${item(['t-' + g.id, '<b>' + esc(g.test) + '</b>'])}</ul>
+    <p class="tip"><b>Remix it:</b> ${fmt(g.remix)}</p></div>`;
 }
 function body(s) {
   if (s.picker) {
@@ -453,7 +548,7 @@ function body(s) {
       <div id="gameArea"></div>`;
   }
   if (s.turnin) {
-    return `<p class="tip"><b>Heads up:</b> Your game saves to this computer's browser only. If the browser is cleared or you switch computers, your work can disappear.</p>
+    return `<p class="tip"><b>Heads up:</b> If you're not signed in, your game saves to this computer's browser only. If the browser is cleared or you switch computers, your work can disappear. Even when signed in, keep hourly backups.</p>
       <div><h3>While you build</h3>
         <div class="backup" id="backup"><p id="backupText"></p>
         <button class="btn btn-small btn-ghost" id="backupBtn" type="button">I just downloaded a backup</button></div>
@@ -469,11 +564,13 @@ function body(s) {
           <div class="form-actions"><button class="btn" type="submit">Copy my turn-in</button><span class="note" id="copied" aria-live="polite"></span></div>
           <textarea id="subOut" readonly hidden aria-label="Turn-in text"></textarea>
         </form></div>
-      <div><h3>Your 5-minute presentation at 4:15 PM</h3><p class="note" style="margin:-4px 0 10px">Check each one off as you practice.</p><ul class="list">${TURNIN.present.map(item).join('')}</ul></div>`;
+      <div><h3>Your 5-minute presentation at 4:15 PM</h3><p class="note" style="margin:-4px 0 10px">Check each one off as you practice.</p><ul class="list">${TURNIN.present.map(item).join('')}</ul></div>
+      <div class="info"><h3>What the judges score</h3>${rubricList()}</div>`;
   }
   return `${s.intro ? `<p class="intro">${fmt(s.intro)}</p>` : ''}
     ${s.ideas ? `<div class="info"><label class="form" style="gap:4px"><b>Jam theme (announced at kickoff)</b><input id="theme" placeholder="Write the theme here"></label></div>
-      <div class="ideas-head"><h3 style="margin:0">Pick 2 or 3 ideas</h3><span class="pill" id="ideaPill">0 picked</span></div>` : ''}
+      <div><h3>First, do both of these</h3><ul class="list">${s.must.map(item).join('')}</ul></div>
+      <div class="ideas-head"><h3 style="margin:0">Then pick 3 more ideas</h3><span class="pill" id="ideaPill">0 of 3 picked</span></div>` : ''}
     ${groups(s.groups)}
     ${s.shot ? shot(...s.shot) : ''}
     ${groups(s.groupsAfter)}
@@ -503,10 +600,10 @@ function stepUnits(s) {
   if (s.picker) {
     const g = GAMES.find(x => x.id === S.game);
     if (!g) return [0, 1];
-    const all = ids(g.groups);
+    const all = [...ids(g.groups), 't-' + g.id];
     return [all.filter(i => S.checks[i]).length, all.length];
   }
-  if (s.ideas) return [Math.min(2, ids(s.groups).filter(i => S.checks[i]).length), 2];
+  if (s.ideas) return [s.must.filter(i => S.checks[i[0]]).length + Math.min(3, ids(s.groups).filter(i => S.checks[i]).length), s.must.length + 3];
   const all = s.turnin ? [...TURNIN.done, ...TURNIN.present].map(i => i[0]) : [...ids(s.groups), ...ids(s.groupsAfter)];
   return [all.filter(i => S.checks[i]).length, all.length];
 }
@@ -519,7 +616,7 @@ function update() {
     const el = $('#step-' + s.n);
     el.classList.toggle('done', done);
     const c = $('#count-' + s.n);
-    if (s.ideas) c.textContent = done ? 'Done' : `${a} / 2 ideas`;
+    if (s.ideas) c.textContent = done ? 'Done' : `${a} / ${b}`;
     else if (s.picker && !S.game) c.textContent = 'Pick a game';
     else c.textContent = done ? 'Done' : `${a} / ${b}`;
     if (!done && !next) next = s;
@@ -535,8 +632,8 @@ function update() {
   else { nx.href = '#step-6'; nx.textContent = 'All done! Get ready to show the judges'; }
   const picked = ids(STEPS[4].groups).filter(i => S.checks[i]).length;
   const pill = $('#ideaPill');
-  pill.textContent = picked === 1 ? '1 picked' : `${picked} picked`;
-  pill.classList.toggle('ok', picked >= 2);
+  pill.textContent = `${picked} of 3 picked`;
+  pill.classList.toggle('ok', picked >= 3);
 }
 
 /* ---------------------------------------------------------------- clock + backups */

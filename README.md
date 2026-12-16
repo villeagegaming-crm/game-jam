@@ -14,7 +14,9 @@ Progress, notes and the turn-in form are saved in that browser with
 | --- | --- |
 | `index.html` | Page layout |
 | `styles.css` | Styling |
-| `app.js` | All guide content (steps, starter games, Python code, schedule) and the tracker logic |
+| `app.js` | All guide content (rules, steps, starter games, Python code, schedule) and the tracker logic |
+| `rubric.js` | The judging rubric, shared by the student page and the judges' sheet |
+| `judges.html` | Judges' scoring sheet: score each team 1 to 5 per criterion, see a ranking, print or save as PDF |
 | `images/` | "Check your work" block screenshots from the guide |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is |
 
@@ -34,6 +36,7 @@ Progress, notes and the turn-in form are saved in that browser with
 
 * **Times:** edit `SCHEDULE` near the top of `app.js` (24-hour `HH:MM`, students' local time).
   The countdown in the header uses 11:00, 3:45 PM, 4:00 PM, 4:15 PM and 5:00 PM; update those in `tick()` if your day differs.
+* **Rubric:** edit `RUBRIC` in `rubric.js`. Both pages update. `x` is a criterion's weight.
 * **Steps and wording:** edit `STEPS`, `GAMES`, `TURNIN` and `FIXES` in `app.js`.
   In step text, `{Sprites}` renders a colored menu chip, `` `block name` `` renders a block label,
   and `[text](url)` renders a link.

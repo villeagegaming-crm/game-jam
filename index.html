@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>State of Play Game Jam tracker</title>
-<meta name="claude:search" content="A step-by-step progress tracker for students at a MakeCode Arcade game jam. Students check off each step of the starter guide, pick a starter game, track backups and prepare their turn-in and presentation, with progress saved in their own browser. Bright arcade colours with pixel-art sprites, like a game level checklist.">
+<meta name="claude:search" content="A step-by-step progress tracker for students at a MakeCode Arcade game jam. Students read the jam rules and AI policy, check off each step of the starter guide, pick one of four starter games, track backups and prepare their turn-in and presentation, with progress saved in their own browser. Bright arcade colours with pixel-art sprites, like a game level checklist.">
 <meta name="description" content="Check off each step of the State of Play Game Jam guide while you build your game in MakeCode Arcade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,7 @@
     <a class="brand" href="#top">State of Play <span>Game Jam</span></a>
     <nav class="scroll" aria-label="Sections">
       <a href="#schedule">Schedule</a>
+      <a href="#rules">Rules</a>
       <a href="#step-1">1 Open</a>
       <a href="#step-2">2 Blocks</a>
       <a href="#step-3">3 Snack Dash</a>
@@ -65,6 +66,39 @@
   </div>
 </section>
 
+<section id="rules" class="wrap rules">
+  <h2>Jam rules</h2>
+  <div class="rule-grid">
+    <div class="rule">
+      <h3>At your station</h3>
+      <ul>
+        <li><b>No phones.</b> Put them away while you build.</li>
+        <li>Do all research on the computer at your work station.</li>
+        <li>Sign in to MakeCode with your Google or Microsoft account so your work is saved.</li>
+        <li><b>Don't be afraid to ask a mentor for help.</b> Asking is part of the jam.</li>
+      </ul>
+    </div>
+    <div class="rule rule-ai">
+      <h3>AI policy</h3>
+      <ul>
+        <li><b>Don't copy and paste whole chunks of code from an AI tool.</b></li>
+        <li>The core of your game must be designed and built by your team.</li>
+        <li>You'll be expected to explain and understand every part of your design.</li>
+        <li>AI tools may be allowed for questions and ideas, but they will be monitored. How much is allowed is up to the hosting organization. Follow your mentors' directions.</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Free tutorials you can use</h3>
+      <p class="note" style="margin:0 0 8px">You're free to look up more tutorials, like these from Microsoft:</p>
+      <ul class="links" id="tutorials"></ul>
+    </div>
+  </div>
+  <div class="rule rule-score">
+    <h3>What the judges score</h3>
+    <div id="rubricRules"></div>
+  </div>
+</section>
+
 <div class="wrap steps" id="steps"></div>
 
 <section id="stuck" class="band band-ink">
@@ -77,7 +111,7 @@
 
 <section id="python" class="wrap bonus">
   <h2>Bonus: Try Python</h2>
-  <p>Already know some code? Click <b>Python</b> at the top of the editor to see your blocks as typed code. Click <b>Blocks</b> to switch back.</p>
+  <p>Already know some code? Click <b>Python</b> at the top of the editor to see your blocks as typed code. Click <b>Blocks</b> to switch back. The code below is for Snack Dash and the basic versions of the first three starter games.</p>
   <ul class="tips">
     <li>Python uses spaces to group code, so keep your indents lined up.</li>
     <li>If your code has an error, MakeCode won't switch back to blocks until you fix it.</li>
@@ -90,7 +124,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>Progress is saved in this browser only. Switching computers or clearing the browser starts you over.</p>
+    <p>Progress is saved in this browser only. Switching computers or clearing the browser starts you over. <a href="judges.html">Judges' scoring sheet</a></p>
     <div class="reset">
       <button class="btn btn-ghost" id="reset" type="button">Reset my progress</button>
       <span class="confirm" id="confirm" hidden>
@@ -102,6 +136,7 @@
   </div>
 </footer>
 
+<script src="rubric.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

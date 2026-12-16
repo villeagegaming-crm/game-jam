@@ -131,7 +131,8 @@ th{font-weight:800;color:var(--mute);font-size:13px}
 .remind{font-weight:800;font-size:18px;margin:0;padding:14px 18px;border-radius:14px;background:var(--deep);color:#fff}
 
 /* game picker */
-.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1000px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.picker{grid-template-columns:minmax(0,1fr)}}
 .pick{position:relative;display:grid;gap:4px;padding:16px;border-radius:16px;border:3px solid var(--line);background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
 .pick b{font-size:18px}
@@ -181,3 +182,25 @@ details.shot img{display:block;max-width:100%;height:auto;margin:0 16px 16px;bor
 .foot-in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .foot p{margin:0;color:var(--mute)}
 .reset,.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
+
+/* rules */
+.rules{padding-block:48px 0;display:grid;gap:16px}
+.rules h2{margin:0}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.rule{background:var(--soft);border-radius:18px;padding:20px 22px;border-top:6px solid var(--hot)}
+.rule h3{font-size:19px;font-weight:800;margin:0 0 10px}
+.rule ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.rule-ai{border-top-color:var(--deep)}
+.rule-score{border-top-color:var(--sun)}
+.links{list-style:none;padding:0!important}
+.links a{font-weight:800;color:var(--hot)}
+.links span{display:block;color:var(--mute);font-size:14px}
+.rubric{margin:0 0 10px;padding-left:22px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rubric li b{display:block}
+.rubric li span{color:var(--mute);font-size:15px}
+.x2{display:inline-block;margin-left:6px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--hot);color:#fff;vertical-align:2px}
+.foot a{color:var(--hot);font-weight:800}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:800;color:var(--mute)}}
+[hidden]{display:none!important}
+.pick{align-content:start;padding-top:30px}
+.pick[aria-pressed=true]::after{top:8px;left:16px;right:auto}

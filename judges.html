@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judges' scoring sheet</title>
+<meta name="claude:search" content="A judges' scoring sheet for a student MakeCode Arcade game jam. Judges add each team, tap a score from 1 to 5 on five criteria during a short presentation, add notes, and see a ranked total, saved in their browser and printable. Bright arcade colours, like a scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.j-hero{background:var(--deep);color:#fff;padding-block:36px}
+.j-hero h1{font-size:clamp(30px,4.4vw,46px)}
+.j-hero p{max-width:46em;margin:0}
+.j-main{display:grid;gap:28px;padding-block:32px 56px}
+.guide{width:100%}
+.guide td:first-child{font-weight:800;width:22%}
+.guide .w{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--hot);color:#fff;margin-left:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools .btn-add{background:var(--hot);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.card-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.card-top label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.total{font:18px var(--pix);color:var(--hot);text-align:right;white-space:nowrap}
+.total small{display:block;font:700 12px Nunito,sans-serif;color:var(--mute)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.crit b{font-size:15px}
+.crit .w{font-size:12px;font-weight:800;color:var(--hot);margin-left:4px}
+.dots{display:flex;gap:4px}
+.dots button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+.dots button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.dots button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.card textarea{min-height:60px}
+.card .del{justify-self:start;color:var(--mute);background:none;border:0;font:700 14px Nunito,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline}
+@media (max-width:520px){.card-top{grid-template-columns:minmax(0,1fr)}.total{text-align:left}.crit{grid-template-columns:minmax(0,1fr)}.dots button{width:100%;flex:1}}
+.rank td,.rank th{font-size:15px}
+.rank td:last-child,.rank th:last-child{text-align:right;font-weight:800}
+@media print{
+  .bar,.tools,.foot,.del,.no-print{display:none!important}
+  body{background:#fff;color:#000;font-size:12px}
+  .j-hero{background:#fff;color:#000;padding:0}
+  .card{break-inside:avoid;border:1px solid #999}
+  .dots button{width:26px;height:26px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html">State of Play <span>Game Jam</span></a>
+    <nav class="scroll" aria-label="Sections"><a href="#guide">Rubric</a><a href="#score">Score teams</a><a href="#ranking">Ranking</a></nav>
+    <a class="btn btn-go" href="index.html">Student tracker</a>
+  </div>
+</header>
+
+<section class="j-hero">
+  <div class="wrap">
+    <p class="kicker">For judges</p>
+    <h1>Judges' scoring sheet</h1>
+    <p>Score each team during their 5 to 10 minute presentation. Tap 1 to 5 for each row. The biggest weight goes to how far the team built on the foundation from the guide. Scores are saved in this browser only.</p>
+  </div>
+</section>
+
+<main class="wrap j-main">
+  <section id="guide" class="info">
+    <h2 style="font-size:24px">The rubric</h2>
+    <div class="scroll">
+      <table class="guide stack">
+        <thead><tr><th>Criterion</th><th>1 point</th><th>3 points</th><th>5 points</th></tr></thead>
+        <tbody id="guideRows"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Scores of 2 and 4 fall between the descriptions. Total possible: <b id="max"></b> points.</p>
+  </section>
+
+  <section id="score">
+    <div class="tools">
+      <label style="display:grid;gap:4px;font-weight:800;min-width:220px;flex:1;max-width:340px">Judge name<input id="judge" autocomplete="off"></label>
+      <button class="btn btn-add" id="add" type="button">Add a team</button>
+      <button class="btn btn-ghost" id="print" type="button">Print or save as PDF</button>
+      <span class="reset"><button class="btn btn-ghost" id="clear" type="button">Clear all scores</button>
+        <span class="confirm" id="confirm" hidden>Erase every team's scores? <button class="btn btn-danger" id="yes" type="button">Yes, clear</button><button class="btn btn-ghost" id="no" type="button">Cancel</button></span></span>
+    </div>
+    <div class="cards" id="cards" style="margin-top:18px"></div>
+  </section>
+
+  <section id="ranking">
+    <h2 style="font-size:24px">Ranking</h2>
+    <div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Team</th><th>Game</th><th>Total</th></tr></thead><tbody id="rank"></tbody></table></div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><p>Scores stay in this browser. Print or save as PDF to hand them in.</p></div></footer>
+
+<script src="rubric.js"></script>
+<script>
+{
+const KEY = 'sop-jam-judging-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let S = { judge: '', teams: [] };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const total = t => RUBRIC.reduce((a, r) => a + (t.s[r.id] || 0) * r.x, 0);
+const blankTeam = () => ({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), team: '', game: '', notes: '', s: {} });
+
+$('#max').textContent = RUBRIC_MAX;
+$('#guideRows').innerHTML = RUBRIC.map(r => `<tr><td>${esc(r.name)}${r.x > 1 ? `<span class="w">${r.x}x</span>` : ''}</td><td>${esc(r.lo)}</td><td>${esc(r.mid)}</td><td>${esc(r.hi)}</td></tr>`).join('');
+
+function card(t) {
+  return `<article class="card" data-id="${t.id}">
+    <div class="card-top">
+      <label>Team<input data-f="team" value="${esc(t.team)}" autocomplete="off"></label>
+      <label>Game title<input data-f="game" value="${esc(t.game)}" autocomplete="off"></label>
+      <div class="total"><span data-total>${total(t)}</span><small>of ${RUBRIC_MAX}</small></div>
+    </div>
+    ${RUBRIC.map(r => `<div class="crit"><div><b>${esc(r.name)}</b>${r.x > 1 ? `<span class="w">counts ${r.x}x</span>` : ''}</div>
+      <div class="dots" role="group" aria-label="${esc(r.name)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-r="${r.id}" data-n="${n}" aria-pressed="${t.s[r.id] === n}">${n}</button>`).join('')}</div></div>`).join('')}
+    <label style="display:grid;gap:4px;font-weight:800;font-size:14px">Notes<textarea data-f="notes">${esc(t.notes)}</textarea></label>
+    <button class="del" type="button" data-del>Remove this team</button>
+  </article>`;
+}
+function render() { $('#cards').innerHTML = S.teams.map(card).join('') || '<p class="empty">No teams yet. Click Add a team to start scoring.</p>'; rank(); }
+function rank() {
+  const rows = [...S.teams].sort((a, b) => total(b) - total(a));
+  $('#rank').innerHTML = rows.map((t, i) => `<tr><td>${i + 1}</td><td>${esc(t.team || 'Unnamed team')}</td><td>${esc(t.game)}</td><td>${total(t)} / ${RUBRIC_MAX}</td></tr>`).join('') || '<tr><td colspan="4">No teams scored yet.</td></tr>';
+}
+const find = el => S.teams.find(t => t.id === el.closest('.card').dataset.id);
+
+$('#judge').value = S.judge;
+$('#judge').addEventListener('input', e => { S.judge = e.target.value; save(); });
+$('#add').addEventListener('click', () => { S.teams.push(blankTeam()); save(); render(); const all = document.querySelectorAll('.card'); all[all.length - 1].querySelector('input').focus(); });
+$('#print').addEventListener('click', () => { try { window.print(); } catch (e) {} });
+$('#cards').addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; find(e.target)[f] = e.target.value; save(); rank(); });
+$('#cards').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]');
+  if (b) {
+    const t = find(b), n = +b.dataset.n;
+    t.s[b.dataset.r] = t.s[b.dataset.r] === n ? 0 : n;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.n === t.s[b.dataset.r]));
+    b.closest('.card').querySelector('[data-total]').textContent = total(t);
+    save(); rank(); return;
+  }
+  if (e.target.closest('[data-del]')) {
+    const t = find(e.target);
+    if (t.team || t.game || Object.values(t.s).some(Boolean)) {
+      if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Click again to remove'; return; }
+    }
+    S.teams = S.teams.filter(x => x !== t); save(); render();
+  }
+});
+const box = $('#confirm'), clr = $('#clear');
+clr.addEventListener('click', () => { box.hidden = false; clr.hidden = true; });
+$('#no').addEventListener('click', () => { box.hidden = true; clr.hidden = false; });
+$('#yes').addEventListener('click', () => { S.teams = []; save(); render(); box.hidden = true; clr.hidden = false; });
+render();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
